@@ -13,6 +13,24 @@ This is a **conjecture with computational evidence, not a proof**. The open prob
 3. Whenever the number landed on is prime, turn 90°. Alternate the turns: left at the first prime, right at the second, left at the third, and so on.
 4. The walk climbs as a staircase to the upper right: it only ever moves east or north.
 
+## The Greyssa function
+
+Let π(n) be the number of primes ≤ n. For N ≥ 2, count the steps by the direction they go:
+
+```
+U(N) = #{ m : 2 ≤ m ≤ N, π(m−1) is odd }    (steps up)
+R(N) = #{ m : 2 ≤ m ≤ N, π(m−1) is even }   (steps right)
+U(N) + R(N) = N − 1
+```
+
+The step landing on m goes up exactly when the count of primes before m is odd — because the heading flips at every prime, starting east. The Greyssa function is the angle of the walk at N:
+
+```
+G(N) = arctan( U(N) ÷ R(N) )
+```
+
+Both claims in this note are statements about G: the ceiling says G(p) ≤ arctan(19/17) ≈ 48.18° at every prime p (equality at p = 37), and the limit says G(N) → 45° as N → ∞.
+
 ## The conjecture — the 48-degree ceiling
 
 For every prime *p*, the angle of the line from the start of the walk to *p*, measured from the horizontal, is at most **48.18°**. The bound is reached by *p* = 37, which sits at (17, 19), and by no later prime in any range checked.
@@ -25,7 +43,17 @@ For a prime at position (x, y), with up steps and right steps adding to N − 1:
 angle(N) = arctan(up ÷ right)
 ```
 
-As N grows, the steps up and the steps right even out toward half the total each, so up ÷ right approaches 1 and arctan(1) = 45°. Measured: 45.1° near ten million, 45.01° near one hundred million.
+As N grows, the steps up and the steps right even out toward half the total each, so up ÷ right approaches 1 and arctan(1) = 45°. Measured: 45.1° near ten million, 45.01° near one hundred million, 45.002° near ten billion.
+
+## Second conjecture — the 45° limit
+
+**angle(N) → 45° as N → ∞.** The limit holds exactly when the walk spends half its steps going up and half going right — which is the same as the prime-counting function π(n) being even about half the time. That even-out is itself unproven: the prime number theorem says nothing about it, and the best known result only shows each parity occurs a positive fraction of the time. So the 45° limit is a second open problem contained in this walk.
+
+| Walked to | Walk angle |
+|---:|---:|
+| 10,000,000 | 45.10° |
+| 100,000,000 | 45.009° |
+| 10,000,000,000 | 45.002° |
 
 ## What was checked
 
