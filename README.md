@@ -55,6 +55,22 @@ As N grows, the steps up and the steps right even out toward half the total each
 | 100,000,000 | 45.009° |
 | 10,000,000,000 | 45.002° |
 
+## The conjecture in its cleanest form
+
+Write s(n) = (−1)^π(n): a +1/−1 sign that flips every time n passes a prime. The imbalance is minus the sum of those signs:
+
+```
+D(N) = U(N) − R(N) = − Σ_{n=1}^{N−1} s(n)
+```
+
+So the 45° limit is exactly the statement that the average of this prime-driven sign sequence tends to zero:
+
+```
+lim_{N→∞} (1/(N−1)) Σ_{n=1}^{N−1} (−1)^π(n) = 0
+```
+
+Measured, the average is −0.00169 at ten million, −0.00016 at a hundred million, −0.000035 at ten billion, −0.0000045 at a trillion — shrinking toward zero from below, unproven.
+
 ## What was checked
 
 | Walked to | Primes | Steepest line | Set by |
