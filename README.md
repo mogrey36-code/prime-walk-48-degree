@@ -2,6 +2,8 @@
 
 **Mohamed Greyssa — Canton, Ohio — December 2, 2026**
 
+**Published on Zenodo:** https://doi.org/10.5281/zenodo.24744825 (Version v1, December 2, 2026)
+
 Walk the counting numbers one step at a time, turning at every prime — left at the first prime, right at the next, left, right, and so on. Draw a straight line from the start to each prime. Every one of those lines points in nearly the same direction, and none of them, in checks up to 100,000,000, rises above **48.18°** — an angle set very early, by the prime 37. Over the long run the direction settles toward exactly 45°.
 
 This is a **conjecture with computational evidence, not a proof**. The open problem is showing that no prime, however large, can ever cross the line set by 37. Try to break it.
